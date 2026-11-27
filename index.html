@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0e">
+<title>Номерная Лига</title>
+<style>
+:root{--bg:#090a0e;--panel:#15171e;--panel2:#20232c;--muted:#9298a8;--yellow:#ffc52e;--yellow2:#ff9f1a;--line:#292d38;--white:#f7f7fa;--green:#61d69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#20212a 0,#090a0e 48%);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh;padding:0 0 86px}
+button{font:inherit;border:0;cursor:pointer;color:inherit}button:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.app{max-width:560px;margin:auto;padding:16px 15px 24px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:5px 0 20px}.brand{font-size:18px;font-weight:900;letter-spacing:.4px}.brand span{color:var(--yellow)}.profile{display:flex;align-items:center;gap:8px;background:var(--panel);padding:7px 11px;border-radius:30px;font-size:13px;color:#d9dbe2}.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ffe17a,#ff9b18);display:grid;place-items:center;color:#18130a;font-weight:900}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px}.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.stat strong{font-size:19px}.stat .ico{color:var(--yellow);margin-right:5px}
+.season{display:flex;align-items:center;justify-content:center;gap:7px;background:#171920;border:1px solid var(--line);border-radius:30px;color:#c5c8d1;padding:9px 12px;font-size:12px;margin-bottom:22px}
+.section-label{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;font-weight:700;margin-bottom:10px}
+.plate-wrap{background:linear-gradient(145deg,#343843,#111319);padding:7px;border-radius:17px;box-shadow:0 10px 28px #0008;margin:0 auto 16px;max-width:470px}
+.plate{display:flex;background:#fff;color:#111;border:4px solid #111;border-radius:10px;min-height:94px;overflow:hidden;align-items:stretch}
+.plate-main{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;font-size:clamp(27px,8vw,54px);font-weight:900;letter-spacing:3px;white-space:nowrap}
+.plate-region{width:72px;border-left:3px solid #111;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900}.plate-region b{font-size:33px;line-height:1}.plate-region small{font-size:12px;margin-top:5px}
+.value{text-align:center;font-size:38px;font-weight:900;margin:12px 0 8px}.sub{text-align:center;color:#aeb2bd;font-size:13px;margin-bottom:18px}.sub b{color:#fff}
+.notice{text-align:center;color:#969baa;font-size:11px;margin:0 0 16px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.action{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 8px;font-weight:700}.action span{color:var(--yellow);margin-right:6px}.spinrow{display:grid;grid-template-columns:1fr 1.15fr;gap:9px;margin-top:10px}.cost{background:#191c24;border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center}.cost strong{display:block;font-size:17px}.cost small{color:var(--muted);font-size:11px}.spin{background:linear-gradient(135deg,var(--yellow),var(--yellow2));color:#211707;border-radius:18px;padding:15px 8px;font-weight:900;font-size:17px;box-shadow:0 5px 18px #ffb51e35}.spin:disabled{opacity:.55;cursor:not-allowed}
+.energy{height:5px;background:#292c35;border-radius:9px;margin:18px 5px 7px;overflow:hidden}.energy>i{display:block;width:70%;height:100%;background:linear-gradient(90deg,#b14cff,#ff4d7d);border-radius:9px}.energytext{text-align:center;color:#9ca2b0;font-size:11px}
+.promo{margin:22px 0 8px;border-radius:20px;padding:17px;background:linear-gradient(120deg,#27211a,#12151b);border:1px solid #4b3921;position:relative;overflow:hidden}.promo:after{content:"🚘";position:absolute;right:8px;bottom:-17px;font-size:72px;opacity:.55}.promo h3{margin:0 0 7px;font-size:19px}.promo p{margin:0;color:#b6bac4;font-size:12px;max-width:70%;line-height:1.4}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#11131beF;border-top:1px solid #303440;display:grid;grid-template-columns:repeat(5,1fr);padding:8px max(5px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));z-index:5;max-width:560px;margin:auto;backdrop-filter:blur(14px)}.nav button{background:none;color:#858b9b;font-size:10px;padding:5px 1px;display:flex;flex-direction:column;align-items:center;gap:4px}.nav button b{font-size:20px}.nav button.active{color:var(--yellow)}
+.screen{display:none}.screen.active{display:block}.pagehead{font-size:23px;font-weight:900;margin:12px 0 5px}.hint{color:var(--muted);font-size:12px;margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;margin-bottom:10px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.mini-plate{background:#fff;color:#111;border:3px solid #111;border-radius:7px;padding:7px 10px;font-weight:900;letter-spacing:2px;font-size:18px;text-align:center;min-width:145px}.rarity{font-size:10px;color:var(--yellow);margin-top:5px}.smallbtn{background:#2a2e39;border-radius:12px;padding:10px 13px;font-size:12px;font-weight:700}.yellowbtn{background:var(--yellow);color:#211707;border-radius:12px;padding:10px 13px;font-weight:800;font-size:12px}
+.empty{text-align:center;color:var(--muted);padding:35px 15px;background:var(--panel);border:1px dashed #393e4b;border-radius:17px}
+.quest-title{font-weight:800}.progress{height:6px;background:#303440;border-radius:8px;margin:10px 0 6px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green);width:0}.muted{color:var(--muted);font-size:11px}
+.toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-130%);background:#262a34;border:1px solid #454b59;padding:12px 17px;border-radius:14px;z-index:10;font-size:13px;transition:.25s;max-width:90%;text-align:center}.toast.show{transform:translate(-50%,0)}
+@media(min-width:500px){.app{padding-top:25px}.plate{min-height:110px}.plate-region{width:88px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<main class="app">
+<header class="top"><div class="brand">🏁 НОМЕРНАЯ <span>ЛИГА</span></div><div class="profile"><div class="avatar">C</div><span>Уровень <b id="level">1</b></span></div></header>
+<div class="stats"><div class="stat"><small>🪙 МОНЕТЫ</small><strong id="coins">5 000</strong></div><div class="stat"><small>⚡ ЭНЕРГИЯ</small><strong id="energyNum">10 / 10</strong></div></div>
+<section class="screen active" id="home">
+<div class="season">⏱ СЕЗОН 1 · ДОБРО ПОЖАЛОВАТЬ</div>
+<div class="section-label">НОВЫЙ НОМЕР</div>
+<div class="plate-wrap"><div class="plate"><div class="plate-main" id="plateText">А 123 ВС</div><div class="plate-region"><b id="region">77</b><small>RUS 🇷🇺</small></div></div></div>
+<div class="value" id="plateValue">1 200 🪙</div><div class="sub" id="plateRarity">Обычный номер · коллекция начинается!</div>
+<p class="notice">Собирай номера, улучшай коллекцию и открывай редкие варианты.</p>
+<div class="actions"><button class="action" onclick="go('garage')"><span>▣</span>В гараж</button><button class="action" onclick="sellCurrent()"><span>↗</span>Продать</button></div>
+<div class="spinrow"><div class="cost"><strong>2 000 🪙</strong><small>Стоимость прокрутки</small></div><button class="spin" id="spinBtn" onclick="spin()">КРУТИТЬ · 2 000 🪙</button></div>
+<div class="energy"><i id="energyBar"></i></div><div class="energytext">⚡ <span id="energyFoot">10</span> энергии · 1 энергия за прокрутку</div>
+<div class="promo"><h3>🚗 СЕЗОННЫЙ ЗАЕЗД</h3><p>Выполняй задания, собирай коллекцию и получай игровые монеты.</p></div>
+</section>
+<section class="screen" id="garage"><div class="pagehead">Мой гараж</div><p class="hint">Твои собранные автомобильные номера.</p><div id="garageList"></div></section>
+<section class="screen" id="shop"><div class="pagehead">Магазин</div><p class="hint">Получи дополнительные игровые возможности.</p>
+<div class="card row"><div><b>⚡ Энергия +5</b><div class="muted">Пополнить запас энергии</div><div class="rarity">Цена: 700 монет</div></div><button class="yellowbtn" onclick="buyEnergy()">Купить</button></div>
+<div class="card row"><div><b>🪙 Монетный бонус</b><div class="muted">Небольшая награда за вход</div><div class="rarity">Бесплатно · один раз за сессию</div></div><button class="yellowbtn" id="bonusBtn" onclick="bonus()">Получить</button></div>
+<div class="card"><b>🎁 Скоро в магазине</b><p class="muted">Новые коллекции и сезонные номера появятся в следующих обновлениях.</p></div></section>
+<section class="screen" id="rating"><div class="pagehead">Рейтинг</div><p class="hint">Демонстрационный рейтинг игроков.</p><div class="card row"><b>🥇 1. SpeedKing</b><b>25 400 🪙</b></div><div class="card row"><b>🥈 2. AutoPro</b><b>18 200 🪙</b></div><div class="card row"><b>🥉 3. NumberFox</b><b>12 750 🪙</b></div><div class="card row"><b>⭐ Ты · уровень <span id="level2">1</span></b><b id="myCoins">5 000 🪙</b></div></section>
+<section class="screen" id="tasks"><div class="pagehead">Задания</div><p class="hint">Выполняй задания и забирай награды.</p>
+<div class="card"><div class="row"><span class="quest-title">🎯 Первая прокрутка</span><b>+500 🪙</b></div><div class="progress"><i id="q1bar"></i></div><div class="row"><span class="muted" id="q1text">0 / 1 прокрутка</span><button class="yellowbtn" id="q1btn" onclick="claimQuest()" disabled>Забрать</button></div></div>
+<div class="card"><div class="row"><span class="quest-title">🚘 Собери 3 номера</span><b>+1 000 🪙</b></div><div class="progress"><i id="q2bar"></i></div><div class="row"><span class="muted" id="q2text">0 / 3 номера</span><span class="muted">В процессе</span></div></div>
+</section>
+</main>
+<nav class="nav">
+<button class="active" data-go="home" onclick="go('home')"><b>⌂</b>Главная</button>
+<button data-go="garage" onclick="go('garage')"><b>▣</b>Гараж</button>
+<button data-go="shop" onclick="go('shop')"><b>🛍</b>Магазин</button>
+<button data-go="rating" onclick="go('rating')"><b>♛</b>Рейтинг</button>
+<button data-go="tasks" onclick="go('tasks')"><b>☑</b>Задания</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+let coins=5000,energy=10,level=1,spins=0,bonusTaken=false,questClaimed=false,garage=[],current=null;
+const letters='АВЕКМНОРСТУХ';
+const regions=['77','99','50','97','78','178','116','02','05','14'];
+const fmt=n=>n.toLocaleString('ru-RU');
+function makePlate(){let a=letters[Math.floor(Math.random()*letters.length)],b=String(Math.floor(100+Math.random()*900)),c=letters[Math.floor(Math.random()*letters.length)]+letters[Math.floor(Math.random()*letters.length)],r=regions[Math.floor(Math.random()*regions.length)];let roll=Math.random(),rarity=roll>.96?'Легендарный':roll>.82?'Редкий':roll>.55?'Необычный':'Обычный';let mult=rarity==='Легендарный'?12:rarity==='Редкий'?5:rarity==='Необычный'?2:1;return {text:`${a} ${b} ${c}`,region:r,rarity,value:1200*mult, id:Date.now()+Math.random()};}
+function render(){ $('coins').textContent=fmt(coins);$('energyNum').textContent=energy+' / 10';$('energyFoot').textContent=energy;$('energyBar').style.width=(energy*10)+'%';$('level').textContent=level;$('level2').textContent=level;$('myCoins').textContent=fmt(coins)+' 🪙';$('spinBtn').disabled=coins<2000||energy<1;$('q1bar').style.width=(spins?100:0)+'%';$('q1text').textContent=(spins?1:0)+' / 1 прокрутка';$('q1btn').disabled=!spins||questClaimed;$('q2bar').style.width=Math.min(100,garage.length/3*100)+'%';$('q2text').textContent=Math.min(3,garage.length)+' / 3 номера';renderGarage();}
+function showPlate(p){current=p;$('plateText').textContent=p.text;$('region').textContent=p.region;$('plateValue').textContent=fmt(p.value)+' 🪙';$('plateRarity').textContent=p.rarity+' номер';}
+function toast(s){let t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+function spin(){if(coins<2000){toast('Не хватает монет!');return}if(energy<1){toast('Закончилась энергия!');return}coins-=2000;energy--;spins++;let p=makePlate();showPlate(p);garage.unshift(p);if(garage.length>30)garage.pop();if(spins%5===0)level++;render();toast('Новый номер добавлен в гараж!');}
+function sellCurrent(){if(!current){toast('Сначала прокрути номер');return}let i=garage.findIndex(p=>p.id===current.id);if(i<0){toast('Этот номер уже продан');return}coins+=current.value;garage.splice(i,1);toast('Продано за '+fmt(current.value)+' монет');current=garage[0]||null;if(current)showPlate(current);else{$('plateText').textContent='А 123 ВС';$('region').textContent='77';$('plateValue').textContent='—';$('plateRarity').textContent='Прокрути, чтобы получить номер'}render();}
+function renderGarage(){let el=$('garageList');if(!garage.length){el.innerHTML='<div class="empty">🚘<br><br>Гараж пока пуст.<br>Получи первый номер на главной странице!</div>';return}el.innerHTML=garage.map(p=>`<div class="card row"><div><div class="mini-plate">${p.text}<small style="font-size:10px"> · ${p.region}</small></div><div class="rarity">${p.rarity} · ${fmt(p.value)} 🪙</div></div><button class="smallbtn" onclick="selectPlate('${p.id}')">Выбрать</button></div>`).join('');}
+function selectPlate(id){let p=garage.find(x=>String(x.id)===id);if(p){showPlate(p);go('home');toast('Номер выбран')}}
+function buyEnergy(){if(coins<700){toast('Не хватает монет');return}if(energy>=10){toast('Энергия уже полная');return}coins-=700;energy=Math.min(10,energy+5);render();toast('Энергия пополнена!')}
+function bonus(){if(bonusTaken){toast('Бонус уже получен');return}bonusTaken=true;coins+=1000;$('bonusBtn').textContent='Получено';$('bonusBtn').disabled=true;render();toast('+1 000 монет!')}
+function claimQuest(){if(!spins||questClaimed)return;questClaimed=true;coins+=500;render();toast('Задание выполнено: +500 монет!')}
+function go(name){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===name));window.scrollTo({top:0,behavior:'smooth'});}
+showPlate(makePlate());render();
+</script>
+</body>
+</html>
